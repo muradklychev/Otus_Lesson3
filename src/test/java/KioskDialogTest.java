@@ -1,4 +1,4 @@
-package test.java;
+package config.java;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.logging.log4j.LogManager;
@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import config.Config;
 
 public class KioskDialogTest {
     private static final Logger log = LogManager.getLogger(KioskDialogTest.class);
@@ -34,8 +35,9 @@ public class KioskDialogTest {
     }
     @Test
     public void modalDialogShouldOpen() {
-        log.info("Открываю страницу https://the-internet.herokuapp.com/dialog");
-        driver.get("https://the-internet.herokuapp.com/dialog");
+        String dialogUrl = Config.url("/dialog");
+        log.info("Открываю страницу {}", dialogUrl);
+        driver.get(dialogUrl);
         WebElement openModalButton = wait.until(ExpectedConditions.elementToBeClickable(
                 By.id("open-modal")));
         log.info("Кнопка 'Open modal dialog' найдена");

@@ -1,4 +1,4 @@
-package test.java;
+package config.java;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.logging.log4j.LogManager;
@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import config.Config;
 
 public class FullscreenLoginTest {
     private static final Logger log = LogManager.getLogger(FullscreenLoginTest.class);
@@ -35,8 +36,9 @@ public class FullscreenLoginTest {
     }
     @Test
     public void loginShouldBeSuccessful() {
-        log.info("Открываю страницу https://the-internet.herokuapp.com/login");
-        driver.get("https://the-internet.herokuapp.com/login");
+        String loginUrl = Config.url("/login");
+        log.info("Открываю страницу {}", loginUrl);
+        driver.get(loginUrl);
         WebElement username = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.id("username")));
         username.sendKeys("tomsmith");
@@ -59,7 +61,7 @@ public class FullscreenLoginTest {
                 "Баннер должен подтверждать успешный вход");
         String currentUrl = driver.getCurrentUrl();
         log.info("Текущий url: {}", currentUrl);
-        assertEquals("https://the-internet.herokuapp.com/secure", currentUrl,
+        assertEquals(Config.url("/secure"), currentUrl,
                 "После успешного логина должен открыться /secure");
         log.info("Тест прошёл: авторизация под tomsmith успешна");
     }

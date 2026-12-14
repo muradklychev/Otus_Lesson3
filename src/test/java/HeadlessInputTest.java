@@ -1,4 +1,4 @@
-package test.java;
+package config.java;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.logging.log4j.LogManager;
@@ -16,6 +16,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import config.Config;
 
 public class HeadlessInputTest {
     private static final Logger log = LogManager.getLogger(HeadlessInputTest.class);
@@ -35,8 +36,9 @@ public class HeadlessInputTest {
     }
     @Test
     public void inputShouldContain42() {
-        log.info("Открываю страницу https://the-internet.herokuapp.com/inputs");
-        driver.get("https://the-internet.herokuapp.com/inputs");
+        String inputsUrl = Config.url("/inputs");
+        log.info("Открываю страницу {}", inputsUrl);
+        driver.get(inputsUrl);
         WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.cssSelector("div.example input[type='number']")));
         log.info("Поле ввода найдено");
